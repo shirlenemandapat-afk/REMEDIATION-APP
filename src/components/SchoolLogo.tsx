@@ -60,7 +60,7 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({
 
   return (
     <div
-      className={`relative inline-block select-none shrink-0 ${dim} ${
+      className={`relative ${className.includes('hidden') ? '' : 'inline-block'} select-none shrink-0 ${dim} ${
         showShadow ? 'drop-shadow-md' : ''
       } ${className}`}
       title="Ramon Magsaysay (Cubao) High School Official Seal"

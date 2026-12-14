@@ -104,6 +104,11 @@ export default function App() {
     }
   });
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+  const mainScrollRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  }, [activeTab, adminSubTab, headTeacherSubTab, schoolHeadSubTab]);
 
   // Toast Notification State
   const [toastMessage, setToastMessage] = useState<{ message: string; type: 'success' | 'info' | 'warning' } | null>(null);
@@ -578,7 +583,7 @@ export default function App() {
   const totalNeedsHelp = activeStudents.filter((s) => s.status === 'Needs Remediation').length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-100 text-slate-900 font-sans antialiased flex flex-col selection:bg-amber-400 selection:text-emerald-950">
+    <div className="h-[100dvh] overflow-hidden print:h-auto print:overflow-visible bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-100 text-slate-900 font-sans antialiased flex flex-col selection:bg-amber-400 selection:text-emerald-950">
       {/* Institutional Top Navbar with RMCHS TLE Header */}
       <Navbar
         teacher={teacher}
@@ -593,8 +598,8 @@ export default function App() {
         onToggleMobileSidebar={() => setIsMobileSidebarOpen((prev) => !prev)}
       />
 
-      {/* Main Dashboard Layout with Left Collapsible Sidebar */}
-      <div className="flex-1 flex w-full relative min-h-0">
+      {/* Main Dashboard Layout with Fixed Left Collapsible Sidebar */}
+      <div className="flex-1 flex w-full relative min-h-0 overflow-hidden print:overflow-visible print:block">
         <Sidebar
           activeTab={activeTab as NavTabType}
           onSelectTab={(tab) => setActiveTab(tab as any)}
@@ -622,24 +627,28 @@ export default function App() {
           onCloseMobile={() => setIsMobileSidebarOpen(false)}
         />
 
-        {/* Main Content Area */}
-        <main className="flex-1 min-w-0 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-6">
+        {/* Independently Scrollable Main Content & Footer Pane */}
+        <div
+          ref={mainScrollRef}
+          className="flex-1 min-w-0 overflow-y-auto print:overflow-visible print:block flex flex-col"
+        >
+          <main className="flex-1 w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-3.5 sm:py-5 space-y-4 sm:space-y-6">
           {/* Department Welcome & Action Banner with RMCHS Green & Gold Theme (For Classroom Teacher views) */}
           {activeTab !== 'admin-portal' && activeTab !== 'head-teacher-portal' && activeTab !== 'school-head-portal' && (
-            <div className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 rounded-2xl p-5 sm:p-6 text-white shadow-xl border border-emerald-800/80">
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-5">
+            <div className="relative overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 rounded-2xl p-4 sm:p-6 text-white shadow-xl border border-emerald-800/80">
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
                 <div className="space-y-2 max-w-2xl">
                   {/* Project S.M.I.L.E. Institutional Tag with acronym meaning placed directly under */}
                   <div className="flex flex-col items-start gap-1">
-                    <div className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-black text-amber-300 uppercase tracking-widest bg-amber-400/25 border border-amber-400/40 shadow-xs">
+                    <div className="inline-flex items-center px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-black text-amber-300 uppercase tracking-widest bg-amber-400/25 border border-amber-400/40 shadow-xs">
                       PROJECT S.M.I.L.E.
                     </div>
-                    <div className="text-xs text-amber-200/90 font-semibold tracking-wide">
+                    <div className="text-[11px] sm:text-xs text-amber-200/90 font-semibold tracking-wide">
                       Student Monitoring and Intervention for Learning Enhancement
                     </div>
                   </div>
 
-                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                  <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-1.5 flex-wrap">
                     <span>Welcome,</span>
                     <span className="text-yellow-300 underline decoration-amber-400/60 decoration-2 underline-offset-4">
                       {teacher.name}
@@ -650,34 +659,34 @@ export default function App() {
                     Project S.M.I.L.E. provides daily anecdotal logs, quarterly remediation tracking, and learning enhancement monitoring across all learning areas, grade levels, and academic subjects.
                   </p>
 
-                  {/* Quick status pill counters */}
-                  <div className="pt-2 flex items-center gap-2 flex-wrap text-xs font-semibold">
+                  {/* Quick status counters */}
+                  <div className="pt-1.5 flex items-center gap-1.5 sm:gap-2 flex-wrap text-[11px] sm:text-xs font-semibold">
                     <span className="px-2.5 py-1 rounded-lg bg-emerald-900/90 border border-emerald-700/80 text-emerald-200">
-                      Active Roster: <strong className="text-white ml-1">{activeStudents.length}</strong>
+                      Active Roster: <strong className="text-white ml-1 tabular-nums">{activeStudents.length}</strong>
                     </span>
                     {archivedStudents.length > 0 && (
                       <span className="px-2.5 py-1 rounded-lg bg-amber-900/80 border border-amber-500/80 text-amber-200">
-                        Archived: <strong className="text-amber-300 ml-1">{archivedStudents.length}</strong>
+                        Archived: <strong className="text-amber-300 ml-1 tabular-nums">{archivedStudents.length}</strong>
                       </span>
                     )}
                     <span className="px-2.5 py-1 rounded-lg bg-amber-950/80 border border-amber-600/60 text-amber-200">
-                      Needs Remediation: <strong className="text-amber-300 ml-1">{totalNeedsHelp}</strong>
+                      Needs Remediation: <strong className="text-amber-300 ml-1 tabular-nums">{totalNeedsHelp}</strong>
                     </span>
                     <span className="px-2.5 py-1 rounded-lg bg-green-950/80 border border-green-600/60 text-green-200">
-                      Mastered / Promoted: <strong className="text-green-300 ml-1">{totalMastered}</strong>
+                      Mastered: <strong className="text-green-300 ml-1 tabular-nums">{totalMastered}</strong>
                     </span>
                   </div>
                 </div>
 
                 {/* Quick Actions */}
-                <div className="flex items-center gap-2.5 flex-wrap shrink-0">
+                <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-2.5 shrink-0 w-full lg:w-auto">
                   <button
                     type="button"
                     onClick={() => setIsEnrollModalOpen(true)}
-                    className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-extrabold rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-amber-900/40 border border-amber-300/60 active:scale-95 cursor-pointer"
+                    className="min-h-[44px] px-3 sm:px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-extrabold rounded-xl text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-900/40 border border-amber-300/60 active:scale-95 cursor-pointer whitespace-nowrap"
                   >
-                    <UserPlus className="w-4 h-4 text-emerald-950" />
-                    ENROLL STUDENT
+                    <UserPlus className="w-4 h-4 text-emerald-950 shrink-0" />
+                    <span>ENROLL STUDENT</span>
                   </button>
 
                   <button
@@ -686,10 +695,10 @@ export default function App() {
                       setAddSessionStudentId(undefined);
                       setIsAddSessionModalOpen(true);
                     }}
-                    className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-950/40 border border-emerald-400/40 active:scale-95 cursor-pointer"
+                    className="min-h-[44px] px-3 sm:px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-xl text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-emerald-950/40 border border-emerald-400/40 active:scale-95 cursor-pointer whitespace-nowrap"
                   >
-                    <PlusCircle className="w-4 h-4 text-yellow-300" />
-                    ADD SESSION LOG
+                    <PlusCircle className="w-4 h-4 text-yellow-300 shrink-0" />
+                    <span>ADD SESSION LOG</span>
                   </button>
                 </div>
               </div>
@@ -828,29 +837,30 @@ export default function App() {
             }}
           />
         )}
-        </main>
-      </div>
+          </main>
 
-      {/* Institutional Footer */}
-      <footer className="bg-emerald-950 text-emerald-200 border-t-2 border-amber-500 py-6 mt-12 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <SchoolLogo size="sm" showShadow={false} />
-            <div>
-              <p className="font-extrabold text-sm text-yellow-300">
-                RAMON MAGSAYSAY (CUBAO) HIGH SCHOOL
-              </p>
-              <p className="text-xs text-emerald-300">
-                Project S.M.I.L.E. &bull; Student Monitoring and Intervention for Learning Enhancement
-              </p>
+          {/* Institutional Footer */}
+          <footer className="bg-emerald-950 text-emerald-200 border-t-2 border-amber-500 py-6 mt-12 print:hidden shrink-0">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <SchoolLogo size="sm" showShadow={false} />
+                <div>
+                  <p className="font-extrabold text-sm text-yellow-300">
+                    RAMON MAGSAYSAY (CUBAO) HIGH SCHOOL
+                  </p>
+                  <p className="text-xs text-emerald-300">
+                    Project S.M.I.L.E. &bull; Student Monitoring and Intervention for Learning Enhancement
+                  </p>
+                </div>
+              </div>
+              <div className="text-xs text-emerald-300/80">
+                <p>Anecdotal Record & Progress Monitoring System</p>
+                <p className="text-[11px] text-amber-300 font-semibold mt-0.5">Republic of the Philippines • Department of Education</p>
+              </div>
             </div>
-          </div>
-          <div className="text-xs text-emerald-300/80">
-            <p>Anecdotal Record & Progress Monitoring System</p>
-            <p className="text-[11px] text-amber-300 font-semibold mt-0.5">Republic of the Philippines • Department of Education</p>
-          </div>
+          </footer>
         </div>
-      </footer>
+      </div>
 
       {/* MODALS */}
       <EnrollStudentModal
@@ -945,7 +955,7 @@ export default function App() {
 
       {/* Toast Notification Container */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-5 fade-in duration-200 max-w-md">
+        <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-5 sm:right-5 z-[60] animate-in slide-in-from-bottom-5 fade-in duration-200 sm:max-w-md">
           <div
             className={`px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-3 ${
               toastMessage.type === 'success'

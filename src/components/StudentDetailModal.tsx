@@ -107,8 +107,8 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
     <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 overflow-y-auto p-2 sm:p-4 md:p-6 flex justify-center items-start">
       <div className="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden border border-slate-200 my-2 sm:my-4 animate-in fade-in zoom-in-95 duration-150">
         {/* Header Banner */}
-        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-6 text-white flex items-start justify-between border-b-2 border-amber-400">
-          <div>
+        <div className="relative bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-4 pr-12 sm:p-6 text-white flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 border-b-2 border-amber-400">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 uppercase">
                 {student.programType}
@@ -133,13 +133,13 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                   className="text-left group/edit cursor-pointer"
                   title="Click to edit student profile/details"
                 >
-                  <h2 className="text-2xl font-black tracking-tight text-white font-serif group-hover/edit:text-yellow-300 transition flex items-center gap-2">
+                  <h2 className="text-lg sm:text-2xl font-black tracking-tight text-white font-serif group-hover/edit:text-yellow-300 transition flex items-center gap-2">
                     <span>{student.lastName}, {student.firstName} {student.middleInitial}</span>
                     <Pencil className="w-4 h-4 text-emerald-300 opacity-70 group-hover/edit:opacity-100 transition shrink-0" />
                   </h2>
                 </button>
               ) : (
-                <h2 className="text-2xl font-black tracking-tight text-white font-serif">
+                <h2 className="text-lg sm:text-2xl font-black tracking-tight text-white font-serif">
                   {student.lastName}, {student.firstName} {student.middleInitial}
                 </h2>
               )}
@@ -154,7 +154,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap w-full sm:w-auto">
             {!readOnly && onEditStudent && (
               <button
                 type="button"
@@ -162,7 +162,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                   onClose();
                   onEditStudent(student);
                 }}
-                className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-sm border border-amber-300 cursor-pointer active:scale-95"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-amber-400 hover:bg-amber-300 text-emerald-950 rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-sm border border-amber-300 cursor-pointer active:scale-95"
                 title="Edit Student Profile & Details"
               >
                 <Pencil className="w-3.5 h-3.5 text-emerald-950" />
@@ -172,7 +172,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
             {onOpenParentLetter && (
               <button
                 onClick={() => onOpenParentLetter(student)}
-                className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm border border-amber-300/60 cursor-pointer"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-amber-500 hover:bg-amber-400 text-emerald-950 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm border border-amber-300/60 cursor-pointer"
                 title="Generate Guardian's Notice of Remediation"
               >
                 <FileText className="w-3.5 h-3.5 text-emerald-950" />
@@ -182,7 +182,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
             {onOpenAnecdotalReport && (
               <button
                 onClick={() => onOpenAnecdotalReport(student)}
-                className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm border border-emerald-600"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-600 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm border border-emerald-600 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
                 Anecdotal Report
@@ -191,7 +191,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
             {!readOnly && onOpenAddSession && (
               <button
                 onClick={() => onOpenAddSession(student.id)}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-md cursor-pointer"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 <PlusCircle className="w-4 h-4 text-yellow-300" />
                 Add Session
@@ -199,7 +199,8 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
             )}
             <button
               onClick={onClose}
-              className="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer"
+              aria-label="Close student details"
+              className="absolute top-3 right-3 sm:static text-white/80 hover:text-white min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -207,7 +208,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 max-h-[82dvh] sm:max-h-[80vh] overflow-y-auto">
           {/* Key Metric Highlights */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
@@ -245,7 +246,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
           </div>
 
           {/* STUDENT PROGRESS GRAPH */}
-          <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/80 space-y-3">
+          <div className="bg-slate-50/80 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-emerald-700" />
@@ -468,8 +469,8 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
         </div>
 
         {/* Modal Footer with Archive & Delete Options */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 flex-wrap">
             {!readOnly && (
               <>
                 {student.isArchived ? (
@@ -477,7 +478,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onUnarchiveStudent(student)}
-                      className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      className="px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-yellow-300" />
                       Restore to Active Roster
@@ -488,7 +489,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onArchiveStudent(student)}
-                      className="px-3.5 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Archive className="w-3.5 h-3.5 text-amber-800" />
                       Archive Student Record
@@ -500,7 +501,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onDeleteStudent(student)}
-                    className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-600" />
                     Delete Student
@@ -518,7 +519,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition cursor-pointer"
           >
             Close
           </button>

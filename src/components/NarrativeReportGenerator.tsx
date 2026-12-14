@@ -748,9 +748,9 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
       )}
 
       {/* NON-PRINTABLE TOP CONTROLS & DOCUMENT SELECTOR */}
-      <div className="bg-white p-5 rounded-2xl shadow-xs border border-emerald-100 print:hidden space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      <div className="bg-white p-3.5 sm:p-5 rounded-2xl shadow-xs border border-emerald-100 print:hidden space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300">
                 {isHTMode
@@ -758,7 +758,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
                   : 'DepEd Official Documentation'}
               </span>
               <h2 className="text-base sm:text-lg font-extrabold text-emerald-950 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-emerald-700" />
+                <FileText className="w-5 h-5 text-emerald-700 shrink-0" />
                 {isHTMode
                   ? `Departmental Narrative & Accomplishment Report (${subjectSpecialization} Teachers & Students)`
                   : 'Narrative & Accomplishment Reports Generator'}
@@ -771,11 +771,11 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
             </p>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
             {activeTab === 'NARRATIVE_REPORT' && (
               <button
                 onClick={handleCopyNarrativeText}
-                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs transition flex items-center gap-1.5 border border-slate-300 cursor-pointer"
+                className="px-3.5 py-2 min-h-[40px] sm:min-h-0 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs transition flex items-center gap-1.5 border border-slate-300 cursor-pointer"
                 title="Copy complete narrative text"
               >
                 {copied ? (
@@ -790,7 +790,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
             <button
               onClick={handleDownloadPDF}
               disabled={isDownloadingPDF}
-              className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-600 text-yellow-300 font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm border border-emerald-500 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2 min-h-[40px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-600 text-yellow-300 font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm border border-emerald-500 cursor-pointer disabled:opacity-50"
               title="Download official PDF matching DepEd formatting"
             >
               {isDownloadingPDF ? (
@@ -801,14 +801,14 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
               ) : (
                 <>
                   <Download className="w-4 h-4 text-yellow-300" />
-                  <span>Download PDF Document</span>
+                  <span>Download PDF</span>
                 </>
               )}
             </button>
 
             <button
               onClick={handlePrint}
-              className="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm border border-amber-300 cursor-pointer"
+              className="px-3.5 py-2 min-h-[40px] sm:min-h-0 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm border border-amber-300 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Print Official Document</span>
@@ -1064,7 +1064,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
       {activeTab === 'NARRATIVE_REPORT' && (
         <div
           id="printable-deped-doc-NARRATIVE_REPORT"
-          className="bg-white p-8 sm:p-14 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif leading-relaxed"
+          className="bg-white p-4 sm:p-10 md:p-14 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif leading-relaxed"
         >
           <DepEdDocHeader department="Technology and Livelihood Education (TLE)" />
 
@@ -1727,7 +1727,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
       {activeTab === 'CERTIFICATE_RECOMPUTED' && (
         <div
           id="printable-deped-doc-CERTIFICATE_RECOMPUTED"
-          className="bg-white p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
+          className="bg-white p-4 sm:p-10 md:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
         >
           <DepEdDocHeader department="Technology and Livelihood Education (TLE)" />
 
@@ -1761,7 +1761,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
           </div>
 
           {/* Consolidated Recomputed Grades Table */}
-          <div className="my-2 border border-slate-900">
+          <div className="my-2 border border-slate-900 overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-slate-950 font-bold border-b border-slate-900">
@@ -1857,7 +1857,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
 
           <div
             id="printable-deped-doc-CERTIFICATE_INDIVIDUAL"
-            className="bg-white p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
+            className="bg-white p-4 sm:p-10 md:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
           >
             <DepEdDocHeader department="Technology and Livelihood Education (TLE)" />
 
@@ -2024,7 +2024,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
 
           <div
             id="printable-deped-doc-PHOTO_DOCUMENTATION"
-            className="bg-white p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
+            className="bg-white p-4 sm:p-10 md:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
           >
             <DepEdDocHeader department="Technology and Livelihood Education (TLE)" />
 
@@ -2264,7 +2264,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
       {activeTab === 'ACCOMPLISHMENT_TABLE' && (
         <div
           id="printable-deped-doc-ACCOMPLISHMENT_TABLE"
-          className="bg-white p-8 sm:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
+          className="bg-white p-4 sm:p-10 md:p-12 rounded-2xl shadow-lg border border-slate-200 text-slate-900 max-w-4xl mx-auto print:shadow-none print:border-none print:p-0 font-serif"
         >
           <DepEdDocHeader department="Technology and Livelihood Education (TLE)" />
 
@@ -2282,7 +2282,7 @@ export const NarrativeReportGenerator: React.FC<NarrativeReportGeneratorProps> =
             </p>
           </div>
 
-          <div className="my-5 border-2 border-slate-900">
+          <div className="my-5 border-2 border-slate-900 overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <tbody className="divide-y-2 divide-slate-900">
                 <tr>

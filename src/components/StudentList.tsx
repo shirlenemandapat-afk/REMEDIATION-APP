@@ -84,16 +84,16 @@ export const StudentList: React.FC<StudentListProps> = ({
   return (
     <div className="space-y-4">
       {/* Directory Banner Header */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div>
+      <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-emerald-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-base sm:text-lg font-extrabold text-emerald-950 flex items-center gap-2">
-              <User className="w-5 h-5 text-emerald-700" />
+              <User className="w-5 h-5 text-emerald-700 shrink-0" />
               Enrolled Students Roster ({filteredStudents.length})
             </h2>
             {teacher?.email && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 max-w-full truncate">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 Account: {teacher.name || teacher.email}
               </span>
             )}
@@ -114,39 +114,39 @@ export const StudentList: React.FC<StudentListProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
           {onOpenArchiveTab && (
             <button
               type="button"
               onClick={onOpenArchiveTab}
-              className="px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border border-amber-200 shadow-2xs cursor-pointer"
+              className="px-3 py-2.5 min-h-[42px] bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 border border-amber-200 shadow-2xs cursor-pointer"
             >
-              <FolderArchive className="w-4 h-4 text-amber-700" />
-              ARCHIVE SECTION
+              <FolderArchive className="w-4 h-4 text-amber-700 shrink-0" />
+              <span className="truncate">ARCHIVE</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={onOpenEnrollModal}
-            className="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm border border-emerald-900 cursor-pointer active:scale-95"
+            className={`px-3.5 py-2.5 min-h-[42px] bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm border border-emerald-900 cursor-pointer active:scale-95 ${onOpenArchiveTab ? '' : 'col-span-2'}`}
           >
-            <UserPlus className="w-4 h-4 text-amber-400" />
-            ENROLL STUDENT
+            <UserPlus className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="truncate">ENROLL STUDENT</span>
           </button>
         </div>
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="bg-white p-3 sm:p-4 rounded-xl border border-emerald-100 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white p-3 sm:p-4 rounded-xl border border-emerald-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
         {/* Program Filter Pills (Remediation & Skills Enhancement only) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto">
           {['ALL', 'Remediation', 'Skills Enhancement'].map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setSelectedProgramTab(tab)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+              className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
                 selectedProgramTab === tab
                   ? 'bg-emerald-800 text-yellow-300 shadow-xs border border-emerald-900'
                   : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-900'
@@ -158,24 +158,24 @@ export const StudentList: React.FC<StudentListProps> = ({
         </div>
 
         {/* Search & Section Filter */}
-        <div className="flex items-center gap-2 flex-1 max-w-md min-w-[220px]">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:flex-1 sm:max-w-md">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search student name, TLE strand, section..."
+              placeholder="Search student name, strand, section..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white"
+              className="w-full pl-9 pr-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white"
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-200 shrink-0">
-            <Filter className="w-3.5 h-3.5 text-emerald-700" />
+          <div className="flex items-center gap-1.5 bg-emerald-50 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl border border-emerald-200 w-full sm:w-auto shrink-0">
+            <Filter className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
             <select
               value={selectedSection}
               onChange={(e) => onSelectSection(e.target.value)}
-              className="bg-transparent text-xs font-bold text-emerald-900 focus:outline-none cursor-pointer"
+              className="w-full sm:w-auto bg-transparent text-xs font-bold text-emerald-900 focus:outline-none cursor-pointer"
             >
               <option value="ALL">All Sections</option>
               {sectionsList.map((sec) => (
@@ -277,10 +277,10 @@ export const StudentList: React.FC<StudentListProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenParentLetter(student)}
-                        className="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 border border-amber-200 cursor-pointer"
+                        className="px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 border border-amber-200 cursor-pointer"
                         title="Generate Guardian's Notice of Remediation"
                       >
-                        <FileText className="w-3 h-3 text-amber-700" />
+                        <FileText className="w-3 h-3 text-amber-700 shrink-0" />
                         Guardian Notice
                       </button>
                     )}
@@ -288,10 +288,10 @@ export const StudentList: React.FC<StudentListProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenAnecdotalReport(student)}
-                        className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 border border-emerald-200 cursor-pointer"
+                        className="px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 border border-emerald-200 cursor-pointer"
                         title="Generate Printable Anecdotal Report (Parent's Copy)"
                       >
-                        <FileText className="w-3 h-3 text-emerald-700" />
+                        <FileText className="w-3 h-3 text-emerald-700 shrink-0" />
                         Anecdotal Report
                       </button>
                     )}
@@ -304,7 +304,7 @@ export const StudentList: React.FC<StudentListProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectStudent(student)}
-                      className="px-2.5 py-1.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 hover:border-emerald-400 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer"
+                      className="px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 hover:border-emerald-400 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer"
                       title="View Student Progress & Graph"
                     >
                       <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
@@ -321,7 +321,7 @@ export const StudentList: React.FC<StudentListProps> = ({
                           onOpenAddSession(student.id);
                         }
                       }}
-                      className="px-3 py-1.5 bg-amber-50/80 hover:bg-amber-100 text-amber-950 border border-amber-300 hover:border-amber-400 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                      className="px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-amber-50/80 hover:bg-amber-100 text-amber-950 border border-amber-300 hover:border-amber-400 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
                       title={studentSessions.length > 0 ? `Edit previously logged sessions (${studentSessions.length} total)` : "Log First Remediation Session"}
                     >
                       <Pencil className="w-3.5 h-3.5 text-amber-800" />
@@ -337,7 +337,7 @@ export const StudentList: React.FC<StudentListProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenAddSession(student.id)}
-                      className="px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer"
+                      className="px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-2xs cursor-pointer"
                       title="Add Daily Anecdotal Session"
                     >
                       <PlusCircle className="w-3.5 h-3.5 text-yellow-300" />
@@ -351,10 +351,10 @@ export const StudentList: React.FC<StudentListProps> = ({
                         e.stopPropagation();
                         onArchiveStudent(student);
                       }}
-                      className="p-1.5 text-slate-400 hover:text-amber-700 hover:bg-amber-50 rounded-xl transition cursor-pointer"
+                      className="min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 p-2 sm:p-1.5 flex items-center justify-center text-slate-400 hover:text-amber-700 hover:bg-amber-50 rounded-xl transition cursor-pointer"
                       title="Archive Student Record (Preserves Logs)"
                     >
-                      <Archive className="w-3.5 h-3.5" />
+                      <Archive className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
 
                     {/* Delete Action Button */}
@@ -364,10 +364,10 @@ export const StudentList: React.FC<StudentListProps> = ({
                         e.stopPropagation();
                         onDeleteStudent(student);
                       }}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition cursor-pointer"
+                      className="min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 p-2 sm:p-1.5 flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition cursor-pointer"
                       title="Delete Student Record"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
                   </div>
                 </div>

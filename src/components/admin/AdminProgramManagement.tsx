@@ -550,21 +550,21 @@ export const AdminProgramManagement: React.FC<AdminProgramManagementProps> = ({
       </div>
 
       {/* Screen Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-slate-900 rounded-3xl p-6 sm:p-7 text-white shadow-lg border border-emerald-700/60 relative overflow-hidden print:hidden">
+      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 text-white shadow-lg border border-emerald-700/60 relative overflow-hidden print:hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 relative z-10">
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="px-3 py-1 rounded-full bg-amber-400 text-emerald-950 font-black text-xs uppercase tracking-wider shadow-xs flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-emerald-950" />
+              <span className="px-2.5 sm:px-3 py-1 rounded-full bg-amber-400 text-emerald-950 font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-xs flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-emerald-950 shrink-0" />
                 PROJECT S.M.I.L.E. REMEDIATION SUBJECTS
               </span>
-              <span className="text-xs text-amber-200 font-semibold">
+              <span className="text-[11px] sm:text-xs text-amber-200 font-semibold">
                 DepEd TLE Learning Area Distribution
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white font-serif tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-black text-white font-serif tracking-tight">
               Remediation Subjects & Conducting Teachers Roster
             </h2>
             <p className="text-xs sm:text-sm text-emerald-100 max-w-2xl mt-1">
@@ -573,28 +573,28 @@ export const AdminProgramManagement: React.FC<AdminProgramManagementProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-4 py-2.5 bg-white hover:bg-slate-100 text-emerald-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-sm border border-slate-200 cursor-pointer"
+              className="px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-white hover:bg-slate-100 text-emerald-950 font-black rounded-xl text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm border border-slate-200 cursor-pointer"
             >
-              <Printer className="w-4 h-4 text-emerald-700" />
-              PRINT DOSSIER
+              <Printer className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span className="truncate">PRINT DOSSIER</span>
             </button>
             <button
               type="button"
               onClick={() => setIsAddSubjectOpen(true)}
-              className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-md border border-amber-300 cursor-pointer"
+              className="px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black rounded-xl text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-md border border-amber-300 cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4 text-emerald-950" />
-              ADD CUSTOM SUBJECT
+              <PlusCircle className="w-4 h-4 text-emerald-950 shrink-0" />
+              <span className="truncate">ADD SUBJECT</span>
             </button>
           </div>
         </div>
 
         {/* Live KPI Metric Pills */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-emerald-700/60">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-emerald-700/60">
           <div className="bg-emerald-950/50 p-3 rounded-2xl border border-emerald-700/50">
             <p className="text-[10px] font-bold uppercase text-emerald-300 tracking-wider">Active Remediation Subjects</p>
             <p className="text-xl font-black text-white mt-0.5">{subjectRosters.length}</p>
@@ -619,24 +619,24 @@ export const AdminProgramManagement: React.FC<AdminProgramManagementProps> = ({
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div className="relative flex-1 min-w-[240px]">
+      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 print:hidden">
+        <div className="relative w-full sm:flex-1 sm:min-w-[240px]">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search by subject (e.g. ICT - Computer Systems Servicing), teacher name, or student..."
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+            placeholder="Search by subject, teacher name, or student..."
+            className="w-full pl-10 pr-4 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
           {/* Track Filter */}
           <select
             value={trackFilter}
             onChange={(e) => setTrackFilter(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            className="w-full sm:w-auto px-3 py-2 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
           >
             <option value="all">All Tracks & Strands</option>
             <option value="Information & Communications Technology (ICT)">ICT Track</option>
@@ -649,7 +649,7 @@ export const AdminProgramManagement: React.FC<AdminProgramManagementProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            className="w-full sm:w-auto px-3 py-2 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
           >
             <option value="all">All Active Remediation Subjects</option>
             <option value="has_students">With Enrolled Students</option>

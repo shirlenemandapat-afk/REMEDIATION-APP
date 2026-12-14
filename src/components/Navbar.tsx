@@ -285,35 +285,44 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="bg-emerald-950/95 backdrop-blur-md text-white sticky top-0 z-40 shadow-xl border-b border-emerald-900 transition-all">
+    <header className="bg-emerald-950/95 backdrop-blur-md text-white sticky top-0 z-40 shadow-xl border-b border-emerald-900 transition-all shrink-0 print:hidden">
       {/* Top Gold Institutional Accent Stripe */}
       <div className="h-1 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 w-full" />
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-1.5 sm:py-2">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 py-1.5 sm:py-2 min-h-[52px]">
           
           {/* Official RMCHS TLE Department Logo & Header Title */}
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1">
             {/* Mobile Sidebar Toggle Button */}
             {onToggleMobileSidebar && (
               <button
                 type="button"
                 onClick={onToggleMobileSidebar}
+                aria-label="Open Dashboard Navigation Menu"
                 title="Toggle Dashboard Navigation Menu"
-                className="md:hidden p-1.5 rounded-lg bg-emerald-900/90 text-amber-300 hover:text-white border border-emerald-700/80 transition cursor-pointer shrink-0"
+                className="md:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-emerald-900/90 text-amber-300 hover:text-white border border-emerald-700/80 transition cursor-pointer shrink-0 active:scale-95"
               >
                 <Menu className="w-5 h-5" />
               </button>
             )}
 
-            <div className="relative shrink-0">
-              <SchoolLogo size="xs" className="sm:hidden" />
-              <SchoolLogo size="sm" className="hidden sm:block" />
-            </div>
+            <SchoolLogo size="xs" className="sm:w-12 sm:h-12" />
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-extrabold text-xs sm:text-sm md:text-base tracking-wide uppercase text-yellow-300 drop-shadow-xs font-serif truncate">
+            <div className="min-w-0 flex-1">
+              {/* Mobile Compact Stacked Title */}
+              <div className="flex flex-col sm:hidden leading-none">
+                <h1 className="font-extrabold text-[11px] tracking-wide uppercase text-yellow-300 font-serif whitespace-nowrap">
+                  RMCHS
+                </h1>
+                <span className="text-[10px] font-black text-amber-300/95 tracking-wider whitespace-nowrap mt-0.5">
+                  S.M.I.L.E.
+                </span>
+              </div>
+
+              {/* Desktop / Tablet Full Title */}
+              <div className="hidden sm:flex items-center gap-2 flex-wrap">
+                <h1 className="font-extrabold text-sm md:text-base tracking-wide uppercase text-yellow-300 drop-shadow-xs font-serif truncate">
                   RAMON MAGSAYSAY (CUBAO) HIGH SCHOOL
                 </h1>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-xs shrink-0">
@@ -321,7 +330,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </span>
               </div>
 
-              {/* SMILE title */}
+              {/* SMILE subtitle */}
               <p className="text-[10px] sm:text-[11px] text-amber-200/90 font-medium tracking-wide truncate hidden sm:block leading-tight">
                 Student Monitoring and Intervention for Learning Enhancement
               </p>
@@ -332,7 +341,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Filter by Grade & Section (Compact Pill Selector) */}
             {!isAdmin && !isHeadTeacher && !isSchoolHead && (
-              <div className="flex items-center gap-1 bg-emerald-900/90 px-2 py-1 rounded-xl border border-emerald-700/80 shadow-xs hover:border-amber-400/50 transition">
+              <div className="flex items-center gap-1 bg-emerald-900/90 px-2 py-1 min-h-[38px] rounded-xl border border-emerald-700/80 shadow-xs hover:border-amber-400/50 transition">
                 <Filter className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span className="text-[11px] text-amber-200 font-bold whitespace-nowrap hidden sm:inline">Section:</span>
                 <select
@@ -340,10 +349,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="Filter by Class or Section"
                   value={selectedSection}
                   onChange={(e) => onSelectSection(e.target.value)}
-                  className="bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer pr-1 py-0.5 truncate max-w-[110px] sm:max-w-[140px]"
+                  className="bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer pr-0.5 py-0.5 truncate max-w-[78px] sm:max-w-[140px]"
                 >
                   <option value="ALL" className="bg-emerald-950 text-white font-bold">
-                    All Sections ({sectionsList.length})
+                    All ({sectionsList.length})
                   </option>
                   {sectionsList.map((sec) => (
                     <option key={sec} value={sec} className="bg-emerald-950 text-white font-bold">
@@ -360,8 +369,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onManualSync}
                 disabled={isSyncing}
+                aria-label="Sync Cloud Records"
                 title="Synchronize records across devices with Supabase"
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 hover:text-yellow-300 border border-emerald-700/80 transition shadow-xs cursor-pointer text-xs font-bold"
+                className="flex items-center justify-center gap-1.5 px-2.5 py-1 min-h-[38px] min-w-[38px] rounded-xl bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 hover:text-yellow-300 border border-emerald-700/80 transition shadow-xs cursor-pointer text-xs font-bold"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-amber-400 ${isSyncing ? 'animate-spin' : ''}`} />
                 <span className="hidden md:inline">{isSyncing ? 'Syncing...' : 'Sync Cloud'}</span>
@@ -373,7 +383,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => setShowProfileDropdown((prev) => !prev)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-white text-xs font-semibold border transition shadow-xs cursor-pointer ${
+                aria-label="Account Menu & Settings"
+                className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1 min-h-[38px] rounded-xl text-white text-xs font-semibold border transition shadow-xs cursor-pointer ${
                   teacher.role === 'admin' || teacher.email === 'admin@projectsmile'
                     ? 'bg-purple-950/90 hover:bg-purple-900 border-purple-500/70 hover:border-amber-400'
                     : teacher.role === 'school_head'
@@ -382,7 +393,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
                 title="Teacher Account Menu & Settings"
               >
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center font-black text-xs shadow-xs ${
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center font-black text-xs shadow-xs shrink-0 ${
                   teacher.role === 'admin' || teacher.email === 'admin@projectsmile'
                     ? 'bg-amber-400 text-purple-950'
                     : teacher.role === 'school_head'
@@ -395,7 +406,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <p className="font-bold text-xs truncate">{teacher.name}</p>
                   <p className="text-[10px] text-amber-200/90 truncate">{formatRoleTitle(teacher.role)}</p>
                 </div>
-                <ChevronDown className={`w-3.5 h-3.5 text-amber-300 transition-transform ${showProfileDropdown ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-amber-300 transition-transform shrink-0 ${showProfileDropdown ? 'rotate-180' : ''}`} />
               </button>
 
               {/* Cleaner Teacher Profile Dropdown Menu */}
@@ -405,7 +416,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="fixed inset-0 z-40"
                     onClick={() => setShowProfileDropdown(false)}
                   />
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-white text-slate-800 rounded-2xl shadow-2xl border border-emerald-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150 p-2.5 space-y-2">
+                  <div className="absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] max-w-[18rem] sm:w-72 bg-white text-slate-800 rounded-2xl shadow-2xl border border-emerald-100 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150 p-2.5 space-y-2">
                     {/* Header Banner inside Dropdown */}
                     <div className="p-3 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-xl space-y-1.5">
                       <div className="flex items-center gap-2.5">

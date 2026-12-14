@@ -1008,7 +1008,7 @@ export const HeadTeacherDashboard: React.FC<HeadTeacherDashboardProps> = ({
       {/* ================================================================= */}
       {/* HEAD TEACHER INSTRUCTIONAL SUPERVISION BANNER                     */}
       {/* ================================================================= */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-emerald-800/80 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900 text-white rounded-2xl p-4 sm:p-6 md:p-7 shadow-lg border border-emerald-800/80 relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2.5 max-w-3xl">
             <div className="flex items-center gap-2 text-xs text-amber-300 font-semibold tracking-wide flex-wrap">
@@ -1489,22 +1489,22 @@ export const HeadTeacherDashboard: React.FC<HeadTeacherDashboardProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative min-w-[240px]">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto">
+              <div className="relative w-full sm:w-auto sm:min-w-[240px]">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder="Search teacher name, email, specialization..."
-                  className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                  className="w-full pl-9 pr-3 py-2 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
                 />
               </div>
 
               <select
                 value={teacherStatusFilter}
                 onChange={(e) => setTeacherStatusFilter(e.target.value)}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none"
+                className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none"
               >
                 <option value="all">All Submission Statuses</option>
                 <option value="Submitted">Submitted (Approved)</option>
@@ -1516,7 +1516,7 @@ export const HeadTeacherDashboard: React.FC<HeadTeacherDashboardProps> = ({
               <select
                 value={teacherActivityFilter}
                 onChange={(e) => setTeacherActivityFilter(e.target.value)}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none"
+                className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none"
               >
                 <option value="all">All Monitored Faculty</option>
                 <option value="active">With Enrolled Students / Logs</option>

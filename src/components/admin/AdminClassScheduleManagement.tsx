@@ -199,23 +199,23 @@ export const AdminClassScheduleManagement: React.FC<AdminClassScheduleManagement
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm">
         <div>
           <h2 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-            <CalendarCheck className="w-5 h-5 text-blue-700" />
-            Class and Schedule Management
+            <CalendarCheck className="w-5 h-5 text-blue-700 shrink-0" />
+            <span>Class and Schedule Management</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Organize remediation groups, assign student cohorts and teachers, set weekly timeframes, and configure lab venues or Google Meet links.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="bg-slate-100 p-1 rounded-xl flex items-center gap-1 text-xs font-bold">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
+          <div className="bg-slate-100 p-1 rounded-xl grid grid-cols-2 sm:flex items-center gap-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg transition cursor-pointer flex items-center justify-center ${
                 viewMode === 'grid' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -224,7 +224,7 @@ export const AdminClassScheduleManagement: React.FC<AdminClassScheduleManagement
             <button
               type="button"
               onClick={() => setViewMode('calendar')}
-              className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1 ${
+              className={`px-3 py-2 sm:py-1.5 rounded-lg transition cursor-pointer flex items-center justify-center gap-1 ${
                 viewMode === 'calendar' ? 'bg-white text-blue-900 shadow-2xs font-extrabold' : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -235,32 +235,32 @@ export const AdminClassScheduleManagement: React.FC<AdminClassScheduleManagement
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="px-4 py-2.5 bg-blue-700 hover:bg-blue-600 text-white font-extrabold rounded-xl text-xs transition flex items-center gap-2 shadow-sm cursor-pointer active:scale-95"
+            className="px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-blue-700 hover:bg-blue-600 text-white font-extrabold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-95"
           >
             <PlusCircle className="w-4 h-4 text-yellow-300" />
-            CREATE REMEDIATION CLASS
+            <span>CREATE REMEDIATION CLASS</span>
           </button>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div className="relative flex-1 min-w-[240px]">
+      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="relative w-full sm:flex-1 sm:min-w-[240px]">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search classes by name, teacher, venue, or subject..."
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <select
             value={dayFilter}
             onChange={(e) => setDayFilter(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="all">All Days</option>
             {DAYS_OF_WEEK.map((d) => (

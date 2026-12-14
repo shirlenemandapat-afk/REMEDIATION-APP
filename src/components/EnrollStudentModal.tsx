@@ -186,27 +186,28 @@ export const EnrollStudentModal: React.FC<EnrollStudentModalProps> = ({
     <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 overflow-y-auto p-2 sm:p-4 md:p-6 flex justify-center items-start">
       <div className="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden border border-slate-100 my-2 sm:my-4 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 p-5 text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-white/10 rounded-xl">
+        <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 p-4 sm:p-5 text-white flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2 bg-white/10 rounded-xl shrink-0">
               <UserPlus className="w-5 h-5 text-amber-300" />
             </div>
-            <div>
-              <h3 className="font-extrabold text-base sm:text-lg text-white">Enroll Student in Project S.M.I.L.E.</h3>
-              <p className="text-xs text-emerald-200">
+            <div className="min-w-0">
+              <h3 className="font-extrabold text-sm sm:text-lg text-white truncate">Enroll Student in Project S.M.I.L.E.</h3>
+              <p className="text-[11px] sm:text-xs text-emerald-200 line-clamp-1">
                 Register student for Remediation or Skills Enhancement Program
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition cursor-pointer"
+            aria-label="Close enroll student modal"
+            className="text-white/80 hover:text-white min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 max-h-[84dvh] sm:max-h-[80vh] overflow-y-auto">
           {error && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-medium flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
@@ -219,13 +220,13 @@ export const EnrollStudentModal: React.FC<EnrollStudentModalProps> = ({
             <label className="block text-xs font-bold text-slate-800 mb-1.5">
               Program Classification <span className="text-red-500">*</span>
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {(['Remediation', 'Skills Enhancement'] as ProgramType[]).map((type) => (
                 <button
                   key={type}
                   type="button"
                   onClick={() => setProgramType(type)}
-                  className={`py-2.5 px-4 rounded-xl border text-xs font-extrabold text-center transition flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`py-2.5 px-4 min-h-[42px] rounded-xl border text-xs font-extrabold text-center transition flex items-center justify-center gap-2 cursor-pointer ${
                     programType === type
                       ? type === 'Remediation'
                         ? 'bg-amber-600 text-white border-amber-600 shadow-md ring-2 ring-amber-400/40'
@@ -404,7 +405,7 @@ export const EnrollStudentModal: React.FC<EnrollStudentModalProps> = ({
             <div className="pt-3 border-t border-amber-200/80 space-y-3">
               {/* 1. Date Selection: Start Date & End Date to the Calendar */}
               <div className="bg-white p-3.5 rounded-xl border border-amber-300 shadow-2xs space-y-2.5">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <CalendarRange className="w-4 h-4 text-amber-700" />
                     <span>Inclusive Session Dates (Calendar Date Range)</span>
@@ -466,7 +467,7 @@ export const EnrollStudentModal: React.FC<EnrollStudentModalProps> = ({
 
               {/* 2. Time Encoding: Direct Start & End Time Pickers */}
               <div className="bg-white p-3.5 rounded-xl border border-amber-300 shadow-2xs space-y-2.5">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-amber-700" />
                     <span>Session Time Schedule</span>
@@ -574,17 +575,17 @@ export const EnrollStudentModal: React.FC<EnrollStudentModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-4 border-t border-slate-100">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center gap-1.5 border border-emerald-600 cursor-pointer active:scale-95"
+              className="w-full sm:w-auto justify-center px-5 py-2.5 min-h-[42px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center gap-1.5 border border-emerald-600 cursor-pointer active:scale-95"
             >
               <UserPlus className="w-4 h-4 text-amber-300" />
               Enroll & Generate Parent Letter

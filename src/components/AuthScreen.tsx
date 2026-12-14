@@ -225,14 +225,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-0 sm:p-4 md:p-6 lg:p-8 selection:bg-amber-400 selection:text-emerald-950">
+    <div className="min-h-[100dvh] bg-slate-900 flex items-center justify-center p-0 sm:p-4 md:p-6 lg:p-8 selection:bg-amber-400 selection:text-emerald-950">
       {/* Split Screen Container with Smooth Entrance Animation */}
-      <div className="w-full max-w-5xl bg-white sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-700/40 flex flex-col md:flex-row min-h-[600px] relative animate-card-entrance">
+      <div className="w-full max-w-5xl bg-white sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-700/40 flex flex-col md:flex-row min-h-[100dvh] md:min-h-[600px] relative animate-card-entrance">
         
         {/* ============================================================== */}
         {/* LEFT PANEL: Project S.M.I.L.E. Branding & Emblem (Dark Glossy Green) */}
         {/* ============================================================== */}
-        <div className="w-full md:w-1/2 bg-gradient-to-br from-[#06321a] via-[#031d0e] to-[#010b05] text-white relative flex flex-col justify-between p-8 sm:p-12 overflow-hidden shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),inset_0_-10px_24px_rgba(0,0,0,0.75)]">
+        <div className="w-full md:w-1/2 bg-gradient-to-br from-[#06321a] via-[#031d0e] to-[#010b05] text-white relative flex flex-col justify-between px-5 pt-6 pb-12 sm:p-8 md:p-12 overflow-hidden shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),inset_0_-10px_24px_rgba(0,0,0,0.75)]">
           
           {/* Crisp Curved Glass Specular Reflection at Top */}
           <div
@@ -260,7 +260,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
             <svg
               viewBox="0 0 500 130"
               preserveAspectRatio="none"
-              className="h-30 sm:h-34 md:h-38 text-amber-300/35 fill-current absolute bottom-0 left-0 animate-golden-wave-alt"
+              className="h-16 sm:h-28 md:h-38 text-amber-300/35 fill-current absolute bottom-0 left-0 animate-golden-wave-alt"
             >
               <path d="M0,35 C160,95 340,-5 500,50 L500,130 L0,130 Z" />
             </svg>
@@ -268,41 +268,41 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
             <svg
               viewBox="0 0 500 130"
               preserveAspectRatio="none"
-              className="h-28 sm:h-32 md:h-36 text-[#F6B819] fill-current drop-shadow-[0_-4px_12px_rgba(0,0,0,0.45)] relative animate-golden-wave"
+              className="h-14 sm:h-26 md:h-36 text-[#F6B819] fill-current drop-shadow-[0_-4px_12px_rgba(0,0,0,0.45)] relative animate-golden-wave"
             >
               <path d="M0,25 C140,90 320,-10 500,45 L500,130 L0,130 Z" />
             </svg>
           </div>
 
           {/* Center Brand Identity positioned higher on the panel */}
-          <div className="relative z-10 flex flex-col items-center text-center my-auto pt-0 pb-24 sm:pb-28 -mt-4 sm:-mt-6">
+          <div className="relative z-10 flex flex-col items-center text-center my-auto pt-0 pb-8 sm:pb-20 md:pb-28 mt-0 md:-mt-6">
             
             {/* Ramon Magsaysay (Cubao) High School Official Seal: Rotates 360° Once on Load + Subtle Green Glow */}
-            <div className="relative mb-4 flex items-center justify-center">
+            <div className="relative mb-2.5 sm:mb-4 flex items-center justify-center">
               {/* Subtle Emerald-Green Glow that appears after the 360° rotation */}
               <div className="absolute inset-2.5 rounded-full bg-emerald-400/25 blur-xl animate-seal-green-glow pointer-events-none" />
 
               {/* Official Seal with One-Time 360° Rotation on Page Load */}
-              <div className="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 flex items-center justify-center relative shrink-0 animate-seal-rotate-once">
+              <div className="w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 flex items-center justify-center relative shrink-0 animate-seal-rotate-once">
                 <SchoolLogo size="xl" showShadow={false} className="w-full h-full object-contain relative z-10 drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]" />
               </div>
             </div>
 
             {/* "Project" Text */}
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] animate-fade-in-up delay-150">
+            <h1 className="text-lg sm:text-3xl font-bold text-white tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] animate-fade-in-up delay-150">
               Project
             </h1>
 
             {/* "S.M.I.L.E." Bold Golden Title with Soft Shine */}
-            <div className="text-5xl sm:text-6xl font-black tracking-wider leading-none mt-1 animate-fade-in-up delay-225">
+            <div className="text-4xl sm:text-5xl md:text-6xl font-black tracking-wider leading-none mt-0.5 sm:mt-1 animate-fade-in-up delay-225">
               <span className="animate-title-shine inline-block">S.M.I.L.E.</span>
             </div>
 
             {/* Iconic Curved Golden Smiley with Smooth Self-Drawing Animation */}
-            <div className="w-full flex justify-center mt-2 sm:mt-2.5 mb-2 animate-fade-in-up delay-225">
+            <div className="w-full flex justify-center mt-1.5 sm:mt-2.5 mb-1.5 sm:mb-2 animate-fade-in-up delay-225">
               <svg
                 viewBox="0 0 200 66"
-                className="w-40 sm:w-48 h-11 sm:h-13 text-[#F6B819] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+                className="w-28 sm:w-44 md:w-48 h-8 sm:h-12 md:h-13 text-[#F6B819] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="9.5"
@@ -319,13 +319,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
             </div>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm font-medium text-white/95 max-w-xs leading-relaxed px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] animate-fade-in-up delay-300">
+            <p className="text-[11px] sm:text-sm font-medium text-white/95 max-w-xs leading-relaxed px-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] animate-fade-in-up delay-300">
               Student Monitoring and Intervention for Learning Enhancement
             </p>
           </div>
 
           {/* Bottom Quote placed in the lower part inside the yellow wave with white font color */}
-          <div className="absolute bottom-3 sm:bottom-4.5 left-6 sm:left-10 z-10 text-[11px] sm:text-xs leading-snug font-bold text-white drop-shadow-[0_1.5px_2.5px_rgba(0,0,0,0.65)] animate-fade-in-up delay-375">
+          <div className="absolute bottom-2 sm:bottom-4.5 left-4 sm:left-10 z-10 text-[10px] sm:text-xs leading-snug font-bold text-white drop-shadow-[0_1.5px_2.5px_rgba(0,0,0,0.65)] animate-fade-in-up delay-375">
             <p>Empowering Students. Supporting Learning.</p>
             <p>Building Brighter Futures.</p>
           </div>
@@ -334,20 +334,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
         {/* ============================================================== */}
         {/* RIGHT PANEL: Sign In / Registration Form (Clean Off-White)     */}
         {/* ============================================================== */}
-        <div className="w-full md:w-1/2 bg-[#F8FAF5] relative flex flex-col justify-center p-8 sm:p-12 overflow-hidden">
+        <div className="w-full md:w-1/2 bg-[#F8FAF5] relative flex flex-col justify-center flex-1 px-5 pt-6 pb-16 sm:p-8 md:p-12 overflow-hidden">
           
           {/* Corner Wave Continuation in Right Panel with Slow Wave Motion */}
           <div className="absolute bottom-0 left-0 right-0 pointer-events-none z-0 overflow-hidden">
             <svg
               viewBox="0 0 500 80"
               preserveAspectRatio="none"
-              className="h-16 text-[#F6B819] fill-current opacity-90 animate-golden-wave-alt"
+              className="h-12 sm:h-16 text-[#F6B819] fill-current opacity-90 animate-golden-wave-alt"
             >
               <path d="M0,0 C120,60 300,10 500,40 L500,80 L0,80 Z" />
             </svg>
           </div>
 
-          <div className="relative z-10 max-w-md w-full mx-auto space-y-6">
+          <div className="relative z-10 max-w-md w-full mx-auto space-y-4 sm:space-y-6">
             
             {/* Header: "Welcome Back!" */}
             <div className="animate-fade-in-up delay-75">
@@ -395,7 +395,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your username"
-                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:border-transparent focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300 shadow-xs font-medium"
+                    className="w-full pl-10 pr-4 py-3 sm:py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:border-transparent focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300 shadow-xs font-medium min-h-[44px]"
                   />
                 </div>
               </div>
@@ -463,12 +463,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:border-transparent focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300 shadow-xs font-medium"
+                    className="w-full pl-10 pr-11 py-3 sm:py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:border-transparent focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300 shadow-xs font-medium min-h-[44px]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b4628] transition-colors duration-200 p-1 cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b4628] transition-colors duration-200 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -490,12 +490,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-type your password"
-                      className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300"
+                      className="w-full pl-10 pr-11 py-3 sm:py-2.5 bg-white border border-slate-200 hover:border-emerald-700/40 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0b4628] focus:shadow-[0_4px_14px_rgba(11,70,40,0.12)] transition-all duration-300 min-h-[44px]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b4628] transition-colors duration-200 p-1 cursor-pointer"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b4628] transition-colors duration-200 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -536,7 +536,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group relative overflow-hidden w-full py-3 px-4 bg-gradient-to-b from-[#0b4826] via-[#042412] to-[#011108] hover:from-[#0f5c31] hover:via-[#06321a] hover:to-[#02190c] disabled:opacity-60 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-[0_6px_16px_rgba(3,29,14,0.45),inset_0_1.5px_1.5px_rgba(255,255,255,0.45)] hover:shadow-[0_10px_24px_-4px_rgba(6,50,26,0.65),inset_0_1.5px_2px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 border border-emerald-800/60 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                  className="group relative overflow-hidden w-full min-h-[44px] py-3 px-4 bg-gradient-to-b from-[#0b4826] via-[#042412] to-[#011108] hover:from-[#0f5c31] hover:via-[#06321a] hover:to-[#02190c] disabled:opacity-60 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-[0_6px_16px_rgba(3,29,14,0.45),inset_0_1.5px_1.5px_rgba(255,255,255,0.45)] hover:shadow-[0_10px_24px_-4px_rgba(6,50,26,0.65),inset_0_1.5px_2px_rgba(255,255,255,0.55)] hover:-translate-y-0.5 border border-emerald-800/60 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12 pointer-events-none" />
@@ -571,7 +571,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                       setError('');
                       setSuccessMsg('');
                     }}
-                    className="group w-full py-2.5 px-4 bg-white hover:bg-emerald-50/70 text-[#0b4628] border-2 border-[#0b4628] font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-xs hover:shadow-[0_6px_16px_rgba(11,70,40,0.14)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                    className="group w-full min-h-[44px] py-2.5 px-4 bg-white hover:bg-emerald-50/70 text-[#0b4628] border-2 border-[#0b4628] font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-xs hover:shadow-[0_6px_16px_rgba(11,70,40,0.14)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
                   >
                     <UserPlus className="w-4 h-4 text-[#0b4628] transition-transform duration-300 group-hover:scale-110" />
                     <span>REGISTER AN ACCOUNT</span>
@@ -584,7 +584,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                       setError('');
                       setSuccessMsg('');
                     }}
-                    className="group w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 hover:border-slate-400 font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                    className="group w-full min-h-[44px] py-2.5 px-4 bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 hover:border-slate-400 font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl transition-all duration-300 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
                   >
                     <ArrowLeft className="w-4 h-4 text-slate-600 transition-transform duration-300 group-hover:-translate-x-1" />
                     <span>BACK TO SIGN IN</span>
@@ -598,17 +598,17 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
 
       {/* Forgot / Reset Password Modal */}
       {showForgotPasswordModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 space-y-4">
-            <div className="flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-4 sm:p-6 max-h-[90dvh] overflow-y-auto shadow-2xl border border-emerald-100 space-y-4">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-[#0b4628]">
-                <HelpCircle className="w-5 h-5 text-[#0b4628]" />
+                <HelpCircle className="w-5 h-5 text-[#0b4628] shrink-0" />
                 <h3 className="font-extrabold text-base">Set / Reset Teacher Password</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowForgotPasswordModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer"
+                className="text-slate-400 hover:text-slate-600 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -680,14 +680,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess }) => {
                 <button
                   type="button"
                   onClick={() => setShowForgotPasswordModal(false)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer"
+                  className="px-4 py-2.5 min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isResettingPassword}
-                  className="px-4 py-2 bg-[#0b4628] hover:bg-[#07301b] disabled:opacity-60 text-white text-xs font-bold rounded-xl cursor-pointer"
+                  className="px-4 py-2.5 min-h-[42px] bg-[#0b4628] hover:bg-[#07301b] disabled:opacity-60 text-white text-xs font-bold rounded-xl cursor-pointer"
                 >
                   {isResettingPassword ? 'Updating...' : 'Save Password & Sign In'}
                 </button>

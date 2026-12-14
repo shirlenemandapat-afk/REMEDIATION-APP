@@ -85,14 +85,14 @@ export const ArchiveManagement: React.FC<ArchiveManagementProps> = ({
   return (
     <div className="space-y-6">
       {/* Archive Header Banner */}
-      <div className="bg-white p-5 rounded-2xl border border-amber-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="p-2 bg-amber-100 text-amber-900 rounded-xl">
+      <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-amber-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-start sm:items-center gap-2.5">
+            <span className="p-2 bg-amber-100 text-amber-900 rounded-xl shrink-0">
               <FolderArchive className="w-5 h-5 text-amber-700" />
             </span>
-            <div>
-              <h2 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
                 Archived Records & Section Management
               </h2>
               <p className="text-xs text-slate-500 font-medium">
@@ -116,32 +116,32 @@ export const ArchiveManagement: React.FC<ArchiveManagementProps> = ({
       </div>
 
       {/* Sub-tab Navigation */}
-      <div className="bg-white p-2 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-1.5">
+      <div className="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="grid grid-cols-1 sm:flex items-center gap-1.5 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setActiveSubTab('students')}
-            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 rounded-xl text-xs font-extrabold transition flex items-center justify-center sm:justify-start gap-2 cursor-pointer ${
               activeSubTab === 'students'
                 ? 'bg-amber-600 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            <Archive className="w-4 h-4" />
-            ARCHIVED STUDENTS ({archivedStudents.length})
+            <Archive className="w-4 h-4 shrink-0" />
+            <span className="truncate">ARCHIVED STUDENTS ({archivedStudents.length})</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveSubTab('sections')}
-            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 rounded-xl text-xs font-extrabold transition flex items-center justify-center sm:justify-start gap-2 cursor-pointer ${
               activeSubTab === 'sections'
                 ? 'bg-amber-600 text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            <Layers className="w-4 h-4" />
-            SECTION ARCHIVE & BULK MANAGEMENT ({allSectionNames.length})
+            <Layers className="w-4 h-4 shrink-0" />
+            <span className="truncate">SECTION ARCHIVE ({allSectionNames.length})</span>
           </button>
         </div>
 
@@ -162,7 +162,7 @@ export const ArchiveManagement: React.FC<ArchiveManagementProps> = ({
                   },
                 });
               }}
-              className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 text-emerald-700" />
               Restore All ({archivedStudents.length})
@@ -184,7 +184,7 @@ export const ArchiveManagement: React.FC<ArchiveManagementProps> = ({
                     },
                   });
                 }}
-                className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5 text-rose-600" />
                 Delete All Archived
@@ -198,24 +198,24 @@ export const ArchiveManagement: React.FC<ArchiveManagementProps> = ({
       {activeSubTab === 'students' && (
         <div className="space-y-4">
           {/* Search & Filter Bar */}
-          <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            <div className="relative flex-1 min-w-[220px]">
+          <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="relative w-full sm:flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search archived students by name, strand, topic..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                className="w-full pl-9 pr-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
               />
             </div>
 
-            <div className="flex items-center gap-1 bg-amber-50 px-2.5 py-1.5 rounded-xl border border-amber-200 shrink-0">
-              <Filter className="w-3.5 h-3.5 text-amber-700" />
+            <div className="flex items-center gap-1.5 bg-amber-50 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl border border-amber-200 w-full sm:w-auto shrink-0">
+              <Filter className="w-3.5 h-3.5 text-amber-700 shrink-0" />
               <select
                 value={selectedSectionFilter}
                 onChange={(e) => setSelectedSectionFilter(e.target.value)}
-                className="bg-transparent text-xs font-bold text-amber-950 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto bg-transparent text-xs font-bold text-amber-950 focus:outline-none cursor-pointer"
               >
                 <option value="ALL">All Sections</option>
                 {allSectionNames.map((sec) => (

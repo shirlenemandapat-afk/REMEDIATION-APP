@@ -266,21 +266,21 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
     <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 overflow-y-auto p-2 sm:p-4 md:p-6 flex justify-center items-start">
       <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 my-2 sm:my-4 animate-in fade-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-5 text-white flex items-center justify-between border-b-2 border-amber-400">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-amber-400/20 text-amber-300 rounded-2xl border border-amber-400/30">
-              <UserCheck className="w-6 h-6" />
+        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-4 sm:p-5 text-white flex items-start sm:items-center justify-between gap-2 border-b-2 border-amber-400">
+          <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-amber-400/20 text-amber-300 rounded-2xl border border-amber-400/30 shrink-0">
+              <UserCheck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-black text-lg text-white font-serif tracking-wide">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-black text-base sm:text-lg text-white font-serif tracking-wide">
                   Edit Student Profile & Details
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-emerald-950">
                   {student.programType}
                 </span>
               </div>
-              <p className="text-xs text-emerald-200">
+              <p className="text-[11px] sm:text-xs text-emerald-200 mt-0.5">
                 Update records for <span className="font-bold text-yellow-300">{student.lastName}, {student.firstName}</span> • DepEd RMCHS
               </p>
             </div>
@@ -288,13 +288,14 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-emerald-300 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer"
+            aria-label="Close edit student modal"
+            className="text-emerald-300 hover:text-white min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[84dvh] sm:max-h-[82vh] overflow-y-auto">
           {error && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-medium flex items-center gap-2 animate-shake">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
@@ -659,8 +660,8 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2">
+          <div className="pt-3 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
               {onArchiveStudent && (
                 <button
                   type="button"
@@ -668,7 +669,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                     onClose();
                     onArchiveStudent(student);
                   }}
-                  className="px-3 py-2 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-300 transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
                   title="Archive Student Record"
                 >
                   <Archive className="w-3.5 h-3.5 text-amber-700" />
@@ -683,7 +684,7 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
                     onClose();
                     onDeleteStudent(student);
                   }}
-                  className="px-3 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-300 transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-300 transition flex items-center justify-center gap-1.5 cursor-pointer"
                   title="Delete Student Record"
                 >
                   <Trash2 className="w-3.5 h-3.5 text-rose-600" />
@@ -692,20 +693,20 @@ export const EditStudentModal: React.FC<EditStudentModalProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition cursor-pointer"
+                className="px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-bold text-slate-600 hover:text-slate-800 bg-slate-100 sm:bg-transparent hover:bg-slate-100 rounded-xl transition cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center gap-2 shadow-sm border border-emerald-900 cursor-pointer active:scale-95"
+                className="px-4 sm:px-5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 shadow-sm border border-emerald-900 cursor-pointer active:scale-95"
               >
-                <Save className="w-4 h-4 text-amber-400" />
-                Save Changes
+                <Save className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Save Changes</span>
               </button>
             </div>
           </div>

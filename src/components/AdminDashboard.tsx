@@ -195,22 +195,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner & DepEd Header */}
-      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-emerald-800/80 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-950 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 shadow-xl border-2 border-emerald-800/80 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-center gap-4">
-            <div>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 relative z-10">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-emerald-950 shadow-xs uppercase tracking-wider">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-950" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-black bg-amber-400 text-emerald-950 shadow-xs uppercase tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-950 shrink-0" />
                   ADMINISTRATIVE EXECUTIVE CONSOLE
                 </span>
-                <span className="text-xs text-amber-200 font-semibold">
+                <span className="text-[11px] sm:text-xs text-amber-200 font-semibold">
                   SDO Quezon City • DepEd NCR
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-white font-serif mt-1 tracking-tight">
+              <h1 className="text-lg sm:text-2xl font-black text-white font-serif mt-1.5 tracking-tight">
                 RMCHS PROJECT S.M.I.L.E. REMEDIATION MANAGEMENT
               </h1>
               <p className="text-xs sm:text-sm text-emerald-200 mt-0.5">
@@ -220,41 +220,41 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           {/* Quick Header Actions */}
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-2.5 flex-wrap w-full lg:w-auto">
             <button
               type="button"
               onClick={handleRefreshAll}
               disabled={isSyncing}
-              className={`px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-sm border border-emerald-800 cursor-pointer ${isSyncing ? 'opacity-50 cursor-not-allowed' : ''}`}
+              className={`px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm border border-emerald-800 cursor-pointer ${isSyncing ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
-              <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
-              {isSyncing ? 'SYNCING...' : 'FORCE SYNC'}
+              <RefreshCw className={`w-4 h-4 shrink-0 ${isSyncing ? 'animate-spin' : ''}`} />
+              <span className="truncate">{isSyncing ? 'SYNCING...' : 'FORCE SYNC'}</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('analytics')}
-              className="px-4 py-2.5 bg-white hover:bg-slate-100 text-emerald-950 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-sm border border-slate-200 cursor-pointer"
+              className="px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-white hover:bg-slate-100 text-emerald-950 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm border border-slate-200 cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
-              VIEW ANALYTICS
+              <FileSpreadsheet className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span className="truncate">VIEW ANALYTICS</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-xl text-xs transition flex items-center gap-2 shadow-md border border-amber-300 cursor-pointer"
+              className="px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold rounded-xl text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-md border border-amber-300 cursor-pointer"
             >
-              <Printer className="w-4 h-4 text-emerald-950" />
-              PRINT DOSSIER
+              <Printer className="w-4 h-4 text-emerald-950 shrink-0" />
+              <span className="truncate">PRINT DOSSIER</span>
             </button>
             {onNavigateSchoolHead && (
               <button
                 type="button"
                 onClick={onNavigateSchoolHead}
-                className="px-4 py-2.5 rounded-xl bg-blue-900/90 hover:bg-blue-800 text-yellow-300 font-black text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs border border-blue-700 whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2.5 min-h-[42px] sm:min-h-0 rounded-xl bg-blue-900/90 hover:bg-blue-800 text-yellow-300 font-black text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs border border-blue-700 whitespace-nowrap shrink-0"
                 title="Inspect School Head / Principal Executive Analytics Portal"
               >
-                <Building2 className="w-4 h-4 text-amber-300" />
-                <span>School Head Portal</span>
+                <Building2 className="w-4 h-4 text-amber-300 shrink-0" />
+                <span className="truncate">School Head Portal</span>
               </button>
             )}
           </div>

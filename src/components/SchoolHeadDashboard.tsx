@@ -677,7 +677,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
       {/* ============================================================== */}
       {/* 1. INSTITUTIONAL EXECUTIVE HEADER & READ-ONLY NOTICE          */}
       {/* ============================================================== */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl border border-blue-900/40 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl border border-blue-900/40 relative overflow-hidden">
         {/* Soft Gold Institutional Highlight Line */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500" />
 
@@ -710,9 +710,9 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
           </div>
 
           {/* Executive Action Controls & Live Status */}
-          <div className="flex items-center gap-2.5 flex-wrap shrink-0 w-full sm:w-auto justify-end">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-2.5 flex-wrap shrink-0 w-full lg:w-auto sm:justify-end">
             {/* Live Real-Time Heartbeat Indicator */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-900/70 border border-blue-400/30 text-xs font-medium text-blue-200">
+            <div className="col-span-2 sm:col-span-1 inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-1.5 min-h-[38px] rounded-xl bg-blue-900/70 border border-blue-400/30 text-xs font-medium text-blue-200">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -728,22 +728,22 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
               type="button"
               onClick={handleManualRefresh}
               disabled={isSyncing}
-              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1.5 border border-white/20 cursor-pointer"
+              className="px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 border border-white/20 cursor-pointer"
               title="Refresh School Data"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-amber-300 ${isSyncing ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">{isSyncing ? 'Syncing...' : 'Refresh'}</span>
+              <span>{isSyncing ? 'Syncing...' : 'Refresh'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleOpenTeacherProfileSignatories}
-              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1.5 border border-white/20 cursor-pointer"
+              className="px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 border border-white/20 cursor-pointer"
               title="Add or Edit Official Signatories in Teacher Profile & Signatories"
             >
-              <PenLine className="w-3.5 h-3.5 text-blue-300" />
+              <PenLine className="w-3.5 h-3.5 text-blue-300 shrink-0" />
               <span className="hidden sm:inline">Signatories:</span>
-              <span className="text-[11px] font-semibold text-blue-200">
+              <span className="text-[11px] font-semibold text-blue-200 truncate">
                 {additionalSignatories.length === 0 ? 'Principal Only' : `Principal + ${additionalSignatories.length}`}
               </span>
             </button>
@@ -751,7 +751,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
             <button
               type="button"
               onClick={() => setShowPrintModal(true)}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-md shadow-amber-950/20 active:scale-95 cursor-pointer"
+              className="col-span-2 sm:col-span-1 px-4 py-2 min-h-[42px] sm:min-h-0 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-950/20 active:scale-95 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5 text-slate-950" />
               <span>Print Executive Summary</span>
@@ -761,7 +761,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
               <button
                 type="button"
                 onClick={onBackToAdmin}
-                className="px-3.5 py-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-yellow-300 text-xs font-bold transition flex items-center gap-1.5 border border-purple-500/50 cursor-pointer"
+                className="col-span-2 sm:col-span-1 px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-yellow-300 text-xs font-bold transition flex items-center justify-center gap-1.5 border border-purple-500/50 cursor-pointer"
                 title="Return to System Administrator Console"
               >
                 <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
@@ -886,8 +886,8 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
       {/* ============================================================== */}
       {/* 3. EXECUTIVE FILTER BAR & SEARCH                               */}
       {/* ============================================================== */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 flex-wrap text-xs">
+      <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 sm:flex-wrap text-xs w-full lg:w-auto">
           <span className="font-bold text-slate-700 flex items-center gap-1.5">
             <Filter className="w-3.5 h-3.5 text-blue-700" />
             Filters:
@@ -897,7 +897,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
           <select
             value={selectedProgram}
             onChange={(e) => setSelectedProgram(e.target.value)}
-            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
           >
             <option value="ALL">All Programs</option>
             <option value="Remediation">Remediation Only</option>
@@ -908,7 +908,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
           <select
             value={selectedGrade}
             onChange={(e) => setSelectedGrade(e.target.value)}
-            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
           >
             <option value="ALL">All Grade Levels</option>
             {availableGrades.map((g) => (
@@ -922,7 +922,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
           <select
             value={selectedSubject}
             onChange={(e) => setSelectedSubject(e.target.value)}
-            className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer max-w-[220px] truncate"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer sm:max-w-[220px] truncate"
           >
             <option value="ALL">All Learning Areas</option>
             {availableSubjects.map((s) => (
@@ -941,7 +941,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
                 setSelectedSubject('ALL');
                 setSearchQuery('');
               }}
-              className="text-xs font-semibold text-blue-700 hover:text-blue-900 underline ml-1 cursor-pointer"
+              className="text-left sm:text-center text-xs font-semibold text-blue-700 hover:text-blue-900 underline sm:ml-1 py-1 cursor-pointer"
             >
               Reset Filters
             </button>
@@ -949,14 +949,14 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
         </div>
 
         {/* Global Search Input */}
-        <div className="relative min-w-[220px] w-full sm:w-auto">
+        <div className="relative w-full sm:w-auto sm:min-w-[220px]">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search learner, subject, section..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-9 pr-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
       </div>
@@ -1800,8 +1800,8 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
       {/* 11. PRINTABLE OFFICIAL EXECUTIVE SUMMARY MODAL                */}
       {/* ============================================================== */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 my-8 max-h-[90vh] overflow-y-auto print:p-0 print:border-none print:shadow-none">
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full p-4 sm:p-8 shadow-2xl border border-slate-200 space-y-5 sm:space-y-6 my-4 sm:my-8 max-h-[92dvh] overflow-y-auto print:max-h-none print:p-0 print:border-none print:shadow-none">
             
             {/* Modal Header Controls (Hidden on print) */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 print:hidden flex-wrap gap-2">
@@ -1861,7 +1861,7 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
             </div>
 
             {/* Core Statistical Summary Grid */}
-            <div className="grid grid-cols-3 gap-3 border border-slate-200 p-4 rounded-xl text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-3 border border-slate-200 p-3.5 sm:p-4 rounded-xl text-xs">
               <div>
                 <span className="text-slate-500 block text-[11px]">Total Monitored Learners:</span>
                 <span className="font-black text-slate-900 text-lg font-mono">{metrics.totalEnrolled}</span>
@@ -1881,32 +1881,34 @@ export const SchoolHeadDashboard: React.FC<SchoolHeadDashboardProps> = ({
               <h5 className="text-xs font-bold text-slate-900 uppercase">
                 Learning Area Mastery Accomplishment
               </h5>
-              <table className="w-full text-left text-xs border border-slate-200 divide-y divide-slate-200">
-                <thead className="bg-slate-50 font-bold text-slate-700 text-[11px]">
-                  <tr>
-                    <th className="p-2">Subject / Learning Area</th>
-                    <th className="p-2 text-center">Learners</th>
-                    <th className="p-2 text-center">Sessions</th>
-                    <th className="p-2 text-center">Baseline</th>
-                    <th className="p-2 text-center">Current Mastery</th>
-                    <th className="p-2 text-center">Gain</th>
-                    <th className="p-2 text-center">Passing Rate</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {subjectPerformanceList.map((s) => (
-                    <tr key={s.subject}>
-                      <td className="p-2 font-medium text-slate-900">{s.subject}</td>
-                      <td className="p-2 text-center font-mono">{s.studentCount}</td>
-                      <td className="p-2 text-center font-mono">{s.sessionCount}</td>
-                      <td className="p-2 text-center font-mono">{s.baselineAvg}%</td>
-                      <td className="p-2 text-center font-mono font-bold">{s.currentAvg}%</td>
-                      <td className="p-2 text-center font-mono font-bold text-emerald-800">+{s.gain}%</td>
-                      <td className="p-2 text-center font-mono font-bold">{s.passRate}%</td>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border border-slate-200 divide-y divide-slate-200">
+                  <thead className="bg-slate-50 font-bold text-slate-700 text-[11px]">
+                    <tr>
+                      <th className="p-2">Subject / Learning Area</th>
+                      <th className="p-2 text-center">Learners</th>
+                      <th className="p-2 text-center">Sessions</th>
+                      <th className="p-2 text-center">Baseline</th>
+                      <th className="p-2 text-center">Current Mastery</th>
+                      <th className="p-2 text-center">Gain</th>
+                      <th className="p-2 text-center">Passing Rate</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {subjectPerformanceList.map((s) => (
+                      <tr key={s.subject}>
+                        <td className="p-2 font-medium text-slate-900">{s.subject}</td>
+                        <td className="p-2 text-center font-mono">{s.studentCount}</td>
+                        <td className="p-2 text-center font-mono">{s.sessionCount}</td>
+                        <td className="p-2 text-center font-mono">{s.baselineAvg}%</td>
+                        <td className="p-2 text-center font-mono font-bold">{s.currentAvg}%</td>
+                        <td className="p-2 text-center font-mono font-bold text-emerald-800">+{s.gain}%</td>
+                        <td className="p-2 text-center font-mono font-bold">{s.passRate}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Official DepEd Signatories */}

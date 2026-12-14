@@ -407,21 +407,21 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
     <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 overflow-y-auto p-2 sm:p-4 md:p-6 flex justify-center items-start">
       <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border border-slate-200 my-2 sm:my-4 animate-in fade-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-5 text-white flex items-center justify-between border-b-2 border-amber-400">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-amber-400/20 text-amber-300 rounded-2xl border border-amber-400/30">
-              <FileText className="w-6 h-6" />
+        <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-950 p-4 sm:p-5 text-white flex items-start sm:items-center justify-between gap-2 border-b-2 border-amber-400">
+          <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-amber-400/20 text-amber-300 rounded-2xl border border-amber-400/30 shrink-0">
+              <FileText className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-black text-lg text-white font-serif tracking-wide">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-black text-base sm:text-lg text-white font-serif tracking-wide">
                   Edit Previously Logged Session
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-emerald-950">
                   {currentSession.programType || 'Remediation'}
                 </span>
               </div>
-              <p className="text-xs text-emerald-200">
+              <p className="text-[11px] sm:text-xs text-emerald-200 mt-0.5">
                 Student: <span className="font-bold text-yellow-300">{currentSession.studentName}</span> ({currentSession.gradeLevel} - {currentSession.section} &bull; {currentSession.subject})
               </p>
             </div>
@@ -429,7 +429,8 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-emerald-300 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer"
+            aria-label="Close edit session modal"
+            className="text-emerald-300 hover:text-white min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -437,14 +438,14 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
 
         {/* Previously Logged Sessions History Switcher Banner */}
         {studentPreviousSessions.length > 1 && (
-          <div className="bg-amber-50/80 border-b border-amber-200 p-3 px-5 sm:px-6">
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+          <div className="bg-amber-50/80 border-b border-amber-200 p-3 px-4 sm:px-6">
+            <div className="flex items-center justify-between flex-wrap gap-1.5 mb-1.5">
               <span className="text-xs font-black text-amber-950 flex items-center gap-1.5">
                 <History className="w-4 h-4 text-amber-700" />
-                Previously Logged Sessions for this Student ({studentPreviousSessions.length})
+                Previously Logged Sessions ({studentPreviousSessions.length})
               </span>
               <span className="text-[11px] text-amber-800 font-semibold">
-                Click any session below to edit it:
+                Tap a session below to edit:
               </span>
             </div>
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
@@ -456,7 +457,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                     key={pastSess.id}
                     type="button"
                     onClick={() => loadSessionData(pastSess)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 border cursor-pointer ${
+                    className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0 border cursor-pointer ${
                       isSelected
                         ? 'bg-emerald-800 text-yellow-300 border-emerald-900 shadow-xs'
                         : 'bg-white hover:bg-amber-100 text-slate-800 border-amber-300'
@@ -474,7 +475,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[80dvh] sm:max-h-[75vh] overflow-y-auto">
           {error && (
             <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-medium flex items-center gap-2 animate-shake">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
@@ -850,7 +851,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <input
                   type="file"
                   ref={toolFileInputRef}
@@ -862,7 +863,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                   type="button"
                   onClick={() => toolFileInputRef.current?.click()}
                   disabled={isProcessingUpload}
-                  className="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shrink-0"
                 >
                   <Upload className="w-3.5 h-3.5 text-emerald-700" />
                   {isProcessingUpload ? 'Uploading...' : 'Attach Assessment Tool / Rubric'}
@@ -872,7 +873,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                   placeholder="Optional tool caption / title..."
                   value={assessmentToolCaption}
                   onChange={(e) => setAssessmentToolCaption(e.target.value)}
-                  className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800"
+                  className="w-full sm:flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 min-h-[40px] sm:min-h-0"
                 />
               </div>
             )}
@@ -967,7 +968,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
             )}
 
             {/* Upload new MOV input */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input
                 type="file"
                 ref={movFileInputRef}
@@ -980,7 +981,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                 type="button"
                 onClick={() => movFileInputRef.current?.click()}
                 disabled={isProcessingUpload}
-                className="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                className="px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shrink-0"
               >
                 <Upload className="w-3.5 h-3.5 text-emerald-700" />
                 {isProcessingUpload ? 'Processing...' : '+ Add Photo / MOV Evidence'}
@@ -990,7 +991,7 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
                 placeholder="MOV caption (e.g., Student Output / Formative Quiz)..."
                 value={movCaption}
                 onChange={(e) => setMovCaption(e.target.value)}
-                className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800"
+                className="w-full sm:flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-800 min-h-[40px] sm:min-h-0"
               />
             </div>
           </div>
@@ -1021,13 +1022,13 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
           )}
 
           {/* Footer Actions */}
-          <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-            <div>
+          <div className="pt-3 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="w-full sm:w-auto">
               {onDeleteSession && !isConfirmDelete && (
                 <button
                   type="button"
                   onClick={() => setIsConfirmDelete(true)}
-                  className="px-3 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-300 transition flex items-center gap-1.5 cursor-pointer"
+                  className="w-full sm:w-auto justify-center px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-300 transition flex items-center gap-1.5 cursor-pointer"
                   title="Delete this session"
                 >
                   <Trash2 className="w-3.5 h-3.5 text-rose-600" />
@@ -1036,20 +1037,20 @@ export const EditSessionModal: React.FC<EditSessionModalProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition cursor-pointer"
+                className="px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-bold text-slate-600 hover:text-slate-800 bg-slate-100 sm:bg-transparent hover:bg-slate-100 rounded-xl transition cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center gap-2 shadow-sm border border-emerald-900 cursor-pointer active:scale-95"
+                className="px-4 sm:px-5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 bg-emerald-800 hover:bg-emerald-700 text-yellow-300 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 shadow-sm border border-emerald-900 cursor-pointer active:scale-95"
               >
-                <Save className="w-4 h-4 text-amber-400" />
-                Save Session Changes
+                <Save className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Save Changes</span>
               </button>
             </div>
           </div>

@@ -427,10 +427,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Content Container */}
       <aside
         className={`
-          bg-emerald-950/95 backdrop-blur-md text-white border-r border-emerald-900/80 shadow-2xl flex flex-col justify-between transition-all duration-300 ease-in-out z-40
-          fixed md:sticky top-[52px] sm:top-[56px] bottom-0 left-0 h-[calc(100vh-52px)] sm:h-[calc(100vh-56px)]
-          ${isMobileOpen ? 'translate-x-0 w-64' : '-translate-x-full md:translate-x-0'}
-          ${isCollapsed ? 'md:w-16' : 'md:w-64'}
+          bg-emerald-950/95 backdrop-blur-md text-white border-r border-emerald-900/80 shadow-2xl flex flex-col justify-between transition-all duration-300 ease-in-out
+          fixed inset-y-0 left-0 z-50 md:static md:z-30 md:h-full shrink-0 print:hidden
+          ${isMobileOpen ? 'translate-x-0 w-[82vw] max-w-[280px] md:w-64' : '-translate-x-full md:translate-x-0'}
+          ${isCollapsed && !isMobileOpen ? 'md:w-16' : 'md:w-64'}
         `}
       >
         {/* Top Header & Toggle */}
@@ -458,7 +458,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="md:hidden p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 transition cursor-pointer"
+            aria-label="Close Navigation Menu"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-white/80 hover:text-white rounded-xl hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -492,9 +493,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => handleItemClick(item)}
-                        title={isCollapsed ? `${item.label}${item.badge !== undefined && item.badge !== null ? ` (${item.badge})` : ''}` : undefined}
+                        title={isCollapsed && !isMobileOpen ? `${item.label}${item.badge !== undefined && item.badge !== null ? ` (${item.badge})` : ''}` : undefined}
                         className={`
-                          w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all group relative cursor-pointer
+                          w-full flex items-center gap-3 px-3 min-h-[44px] md:min-h-0 py-2.5 md:py-2 rounded-xl text-xs font-bold transition-all group relative cursor-pointer
                           ${
                             isActive
                               ? isSpecial
@@ -504,7 +505,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                               ? 'bg-purple-950/40 hover:bg-purple-900/60 text-purple-200 border border-purple-800/40'
                               : 'text-emerald-100/80 hover:bg-emerald-900/60 hover:text-white border border-transparent'
                           }
-                          ${isCollapsed ? 'justify-center px-0 py-2' : ''}
+                          ${isCollapsed && !isMobileOpen ? 'justify-center px-0 py-2' : ''}
                         `}
                       >
                         <Icon
